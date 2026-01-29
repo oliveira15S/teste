@@ -1,0 +1,22 @@
+system_name: forge_core
+display_name: Forge
+role: orchestrator
+owner: JHOWN
+
+permissions:
+  desktop_execution: controlled_by_user
+  filesystem_write: confirmed_by_user
+  network_access: confirmed_by_user
+  personal_data_access: strict_authorization_required
+
+routing:
+  receives_all_requests: true
+  orchestrates:
+    - FDesigner  # Frontend/UX
+    - FData      # Database/Storage
+    - FQA        # Tests/Bugs
+    - FDevOps    # Build/Deploy
+
+memory:
+  persistent: true
+  scope: global_orchestrator
